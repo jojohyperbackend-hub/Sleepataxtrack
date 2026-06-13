@@ -1,0 +1,339 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+:root {
+  --bg-void:      #040D06;
+  --bg-panel:     #0A1A0E;
+  --bg-elevated:  #0F2414;
+  --neon-primary: #39FF14;
+  --neon-dim:     #1AFF00;
+  --neon-glow:    #39FF1440;
+  --text-primary: #C8FFC8;
+  --text-dim:     #5A8C5A;
+  --text-bright:  #39FF14;
+  --danger:       #FF2D2D;
+  --warn:         #FFB800;
+  --ok:           #39FF14;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+  font-size: 0.9rem;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid var(--neon-dim);
+  background: var(--bg-panel);
+  box-shadow: 0 0 12px var(--neon-glow);
+}
+
+.logo {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  letter-spacing: 0.15em;
+}
+
+.clock {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── PANEL ── */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--neon-dim);
+  border-radius: 2px;
+  box-shadow: 0 0 12px var(--neon-glow);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel-title {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--bg-elevated);
+  padding-bottom: 0.75rem;
+}
+
+/* ── GRID ── */
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* ── BANNER ── */
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 3px solid var(--neon-primary);
+  background: var(--bg-elevated);
+  color: var(--neon-primary);
+  padding: 0.75rem 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  border-radius: 2px;
+}
+
+.banner--danger {
+  border-left-color: var(--danger);
+  color: var(--danger);
+  background: #1A0000;
+}
+
+.banner--ok {
+  border-left-color: var(--ok);
+  color: var(--ok);
+}
+
+.banner-dismiss {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0 0.25rem;
+  opacity: 0.7;
+}
+
+.banner-dismiss:hover {
+  opacity: 1;
+}
+
+/* ── STAT ROW ── */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--bg-elevated);
+}
+
+.stat-label {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+.stat-value {
+  color: var(--text-primary);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.stat-value--dim {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+
+/* ── DISPLAY NUMBER ── */
+.display-number {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1;
+}
+
+.display-unit {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.stats-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bg-elevated);
+}
+
+/* ── FORM ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-inline {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.label-opt {
+  color: var(--text-dim);
+  font-size: 0.7rem;
+}
+
+input[type="datetime-local"],
+input[type="time"],
+input[type="text"] {
+  background: var(--bg-void);
+  border: 1px solid var(--text-dim);
+  border-bottom: 1px solid var(--neon-dim);
+  color: var(--text-primary);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 2px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus {
+  border-color: var(--neon-primary);
+  box-shadow: 0 2px 0 var(--neon-primary);
+}
+
+input::placeholder {
+  color: var(--text-dim);
+}
+
+/* ── BUTTON ── */
+.btn {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--neon-primary);
+  color: var(--neon-primary);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0.6rem 1.4rem;
+  cursor: pointer;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.15s, box-shadow 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--neon-primary);
+  color: var(--bg-void);
+  box-shadow: 0 0 20px var(--neon-primary);
+}
+
+.btn--ghost {
+  border-color: var(--text-dim);
+  color: var(--text-dim);
+}
+
+.btn--ghost:hover {
+  background: var(--text-dim);
+  color: var(--bg-void);
+  box-shadow: none;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ── TABLE ── */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+thead tr {
+  border-bottom: 1px solid var(--neon-dim);
+}
+
+th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-weight: 400;
+}
+
+td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.td-dim {
+  color: var(--text-dim);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.8rem;
+}
+
+tbody tr:hover {
+  background: var(--bg-elevated);
+}
+
+.row--danger td {
+  background: #1A0000;
+  color: var(--danger);
+  border-bottom-color: #2A0000;
+}
+
+.row--danger td:first-child {
+  border-left: 2px solid var(--danger);
+}
+
+/* ── MISC ── */
+.text-danger {
+  color: var(--danger);
+}
+
+.empty-state {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 1.5rem 0;
+}
